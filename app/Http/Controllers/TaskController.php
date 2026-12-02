@@ -12,9 +12,14 @@ class TaskController extends Controller
 {
     public function index(): View
     {
-        return view('tasks.index', [
-            'tasks' => Task::query()->orderBy('id')->get(),
-        ]);
+        try {
+            $tasks = Task::query()->orderBy('id')->get();
+        } catch (QueryException $exception) {
+            report($exception);
+            $tasks = null;
+        }
+
+        return view('tasks.index', ['tasks' => $tasks]);
     }
 
     public function store(Request $request): RedirectResponse

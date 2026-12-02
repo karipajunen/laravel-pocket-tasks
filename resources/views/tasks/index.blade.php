@@ -60,7 +60,9 @@
 
             <section>
                 <h2>Tallennetut tehtävät</h2>
-                @if ($tasks->isEmpty())
+                @if ($tasks === null)
+                    <p role="status">Tallennettuja tehtäviä ei voida juuri nyt näyttää.</p>
+                @elseif ($tasks->isEmpty())
                     <p>Ei vielä tehtäviä.</p>
                 @else
                     <ul>
