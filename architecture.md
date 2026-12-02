@@ -19,6 +19,8 @@
 - Selain lähettää lomakkeen Laravelin web-reitille. Palvelin validoi otsikon ja tallentaa sen Eloquentilla.
 - Onnistunut POST ohjaa takaisin GET-listaan, jotta selain voi päivittää näkymän lähettämättä lomaketta uudelleen.
 - Tehtävät tallentuvat oletuksena tiedostoon `database/database.sqlite`. Migraatiot ovat versionhallinnassa.
+- Laravel tallentaa istunnot hakemistoon `storage/framework/sessions`, jotta lomakkeen syöte ja virhepalaute säilyvät myös SQLite-virheissä. Listan lukuvirheestä kerrotaan samalla sivulla.
+- Kun Laravel hylkää vanhentuneen tehtävälomakkeen, selain palaa lomakkeelle, jossa on ajantasainen CSRF-tunniste. Otsikko säilyy ja käyttäjä voi yrittää tallennusta uudelleen.
 
 ## Data
 
