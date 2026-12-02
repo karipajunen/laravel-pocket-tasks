@@ -1,0 +1,16 @@
+# Archon project settings. Commit this file: every factory run reads it from its own checkout.
+
+# Codex model settings from the bootcamp kit.
+assistant: codex
+tiers:
+  large: { provider: codex, model: gpt-6-astra, effort: high }
+  medium: { provider: codex, model: gpt-6-astra, effort: medium }
+  small: { provider: codex, model: gpt-6.1-terra, effort: medium }
+aliases:
+  '@builder': { provider: codex, model: gpt-6.1-sol, effort: high }
+
+worktree:
+  # Base every worktree on main without asking GitHub first (a failed lookup kills the run).
+  baseBranch: main
+  postCreate:
+    - composer run workshop:setup
